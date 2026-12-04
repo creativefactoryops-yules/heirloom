@@ -1,6 +1,6 @@
 # Repository estate — creativefactoryops-yules
 
-_Generated 2026-12-04T13:32:21Z by Heirloom 1.0.0 · token mode: authenticated as creativefactoryops-yules — full estate, private repos included_
+_Generated 2026-12-04T13:55:18Z by Heirloom 1.0.0 · token mode: authenticated as creativefactoryops-yules — full estate, private repos included_
 
 > **Advisory only.** Heirloom is advisory only — it never executes anything against GitHub. No repository is archived, merged or deleted by this tool; every verdict below is a recommendation with its reasoning attached.
 
@@ -125,8 +125,8 @@ _Merged by: Xena ↔ xena-build.you: token-overlap 1/1_
 
 | repo | private | default branch | last push | score | verdict | reason |
 |------|---------|----------------|-----------|-------|---------|--------|
-| [`heirloom`](https://github.com/creativefactoryops-yules/heirloom) | no | main | 2026-12-04 | 59 | **KEEP** | singleton family with recent pushes — last push 0d ago |
 | [`workspace`](https://github.com/creativefactoryops-yules/workspace) | yes | main | 2026-12-04 | 47 | **KEEP** | singleton family with recent pushes — last push 0d ago |
+| [`heirloom`](https://github.com/creativefactoryops-yules/heirloom) | no | main | 2026-12-04 | 61 | **KEEP** | singleton family with recent pushes — last push 0d ago |
 | [`twin-studio`](https://github.com/creativefactoryops-yules/twin-studio) | no | main | 2026-12-04 | 65 | **KEEP** | singleton family with recent pushes — last push 0d ago |
 | [`dollhause-arcana`](https://github.com/creativefactoryops-yules/dollhause-arcana) | no | main | 2026-11-20 | 61 | **KEEP** | singleton family with recent pushes — last push 13d ago |
 | [`buildyou-launcher`](https://github.com/creativefactoryops-yules/buildyou-launcher) | no | main | 2026-11-15 | 85 | **KEEP** | singleton family with recent pushes — last push 19d ago |
@@ -171,9 +171,9 @@ _Merged by: Xena ↔ xena-build.you: token-overlap 1/1_
 - **MEDIUM · collision twins in family `osint-workstation`** — the `osint-workstation` family contains `osint-workstation-` — a name that is just the stem plus a bare trailing `-` (collision copy), usually an accidental re-creation of the same repo.
 - **MEDIUM · collision twins in family `veritex`** — the `veritex` family contains `veritex-` — a name that is just the stem plus a bare trailing `-` (collision copy), usually an accidental re-creation of the same repo.
 - **MEDIUM · rebuild churn in family `nexus-ai-toronto123`** — all 4 members were created within 30 days of another member (rebuild count 4) — the project was rebuilt repeatedly instead of iterated: `NEXUS-A1000`, `nexus-ai-deploy-1`, `nexus-ai-toronto123`, `Nexus.botforge`
-- **LOW · bulk-scaffold burst** — 4 repos created within 142s of each other (session starting 2026-11-06T20:28:02Z) — one bulk scaffolding session: `veritex-`, `operate-rag-`, `osint-workstation-`, `problem-solver`
-- **LOW · bulk-scaffold burst** — 3 repos created within 33s of each other (session starting 2026-11-06T21:58:19Z) — one bulk scaffolding session: `veritex`, `osint-workstation`, `operate-rag`
+- **LOW · bulk-scaffold burst** — 3 repos created within 94s (inside the 120s window) — one bulk scaffolding session starting 2026-11-06T20:28:02Z: `veritex-`, `operate-rag-`, `osint-workstation-` (+1 more in the same session, 142s end to end)
+- **LOW · bulk-scaffold burst** — 3 repos created within 33s (inside the 120s window) — one bulk scaffolding session starting 2026-11-06T21:58:19Z: `veritex`, `osint-workstation`, `operate-rag`
 - **LOW · dominant branch drift** — 1 repos default to a branch other than `main` (or have no default branch): `stitchdesk-app`.
 - **LOW · stale private repos** — 11 private repos not pushed in 180d: `GRAPHO-verse-ology` (185d idle), `SIMPLE-BODY-double-v1_files` (185d idle), `Xena` (202d idle), `adhdivergent-apps` (185d idle), `execyul-premium-` (232d idle), `nextjs-openai-doc-search-starter` (216d idle), `nextjs-with-supabase` (184d idle), `nexus-ai-deploy-1` (213d idle), `nova-backend` (185d idle), `safeharbour-toronto` (225d idle), `stitch-upholstery` (232d idle).
 
-_Heirloom 1.0.0 · advisory output only · generated 2026-12-04T13:32:21Z_
+_Heirloom 1.0.0 · advisory output only · generated 2026-12-04T13:55:18Z_

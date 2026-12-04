@@ -329,36 +329,55 @@ def compute_risks(analysis: Analysis) -> list:
                 }
             )
 
-    # -- bulk-scaffold burst: 3+ repos created within 120 seconds (estate-wide)
+    # -- bulk-scaffold burst: 3+ repos created within 120 seconds (estate-wide).
+    # Repos are chained into sessions by consecutive 120s gaps; the risk fires
+    # on the largest subset that fits inside ONE 120s window (the spec's
+    # window) and reports that subset plus the session it belongs to, so the
+    # stated span never exceeds the window the check actually used.
     timed = [(parse_iso(r.get("created_at")), r) for r in repos]
     timed = [(t, r) for t, r in timed if t is not None]
     timed.sort(key=lambda pair: pair[0])
-    bursts: list = []
+    sessions: list = []
     current: list = []
     for item in timed:
         if current and (item[0] - current[-1][0]).total_seconds() > 120:
-            bursts.append(current)
+            sessions.append(current)
             current = []
         current.append(item)
     if current:
-        bursts.append(current)
-    for burst in bursts:
-        if len(burst) < 3:
+        sessions.append(current)
+    for session in sessions:
+        if len(session) < 3:
             continue
-        span = int((burst[-1][0] - burst[0][0]).total_seconds())
-        names = [r["name"] for _, r in burst]
-        severity = "MEDIUM" if len(names) >= 6 else "LOW"
+        best_i = best_j = 0
+        i = 0
+        for j in range(len(session)):
+            while (session[j][0] - session[i][0]).total_seconds() > 120:
+                i += 1
+            if j - i > best_j - best_i:
+                best_i, best_j = i, j
+        window = session[best_i : best_j + 1]
+        if len(window) < 3:
+            continue
+        span = int((window[-1][0] - window[0][0]).total_seconds())
+        names = [r["name"] for _, r in window]
+        session_span = int((session[-1][0] - session[0][0]).total_seconds())
+        extra = len(session) - len(window)
+        severity = "MEDIUM" if len(session) >= 6 else "LOW"
+        detail = (
+            f"{len(window)} repos created within {span}s (inside the 120s window) — "
+            f"one bulk scaffolding session starting {window[0][1].get('created_at')}: "
+            + ", ".join(f"`{nm}`" for nm in names)
+        )
+        if extra:
+            detail += f" (+{extra} more in the same session, {session_span}s end to end)"
         risks.append(
             {
                 "id": "bulk_scaffold_burst",
                 "severity": severity,
                 "title": "bulk-scaffold burst",
-                "detail": (
-                    f"{len(names)} repos created within {span}s of each other "
-                    f"(session starting {burst[0][1].get('created_at')}) — one bulk scaffolding session: "
-                    + ", ".join(f"`{nm}`" for nm in names)
-                ),
-                "repos": names,
+                "detail": detail,
+                "repos": [r["name"] for _, r in session],
             }
         )
 

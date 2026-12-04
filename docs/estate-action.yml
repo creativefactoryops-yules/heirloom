@@ -2,11 +2,7 @@ name: Estate audit
 
 # Heirloom weekly run: audits the repo estate and files exactly ONE issue, only
 # when the estate changed since the last committed baseline. Silent weeks stay
-# silent: the committed baseline is refreshed in the same run.
-#
-# The change gate diffs estate-fingerprint.json — a stable projection of the
-# estate (repo set, families, verdicts, risks) — NOT raw estate.json, which
-# embeds generated_at and rolling day counts and would differ every week.
+# silent: the refreshed baseline is committed back in the same run.
 
 on:
   schedule:
@@ -19,7 +15,7 @@ on:
         default: true
 
 permissions:
-  contents: write # refresh the committed estate baseline files
+  contents: write # refresh the committed estate.json / estate.md baseline
   issues: write # open the weekly estate issue
 
 concurrency:
@@ -30,7 +26,7 @@ jobs:
   audit:
     runs-on: ubuntu-latest
     steps:
-      - name: Check out (brings the last committed estate baseline)
+      - name: Check out (brings the last committed estate.json baseline)
         uses: actions/checkout@v4
 
       - name: Set up Python 3.12
@@ -47,27 +43,47 @@ jobs:
           # private repos and is publicly readable — see README "Limits".
           GITHUB_TOKEN: ${{ secrets.HEIRLOOM_TOKEN || secrets.GITHUB_TOKEN }}
         run: |
-          EXTRA=""
-          if [ "${{ inputs.dry_run }}" = "true" ]; then
-            EXTRA="--dry-run"
-          fi
           python -m heirloom audit \
             --owner "${{ github.repository_owner }}" \
             --json estate.json \
-            --md estate.md \
-            --fingerprint estate-fingerprint.json \
-            $EXTRA
+            --md estate.md
 
-      - name: Detect estate change
+      - name: Diff against the previously committed estate.json
         id: change
         run: |
-          if git diff --quiet -- estate-fingerprint.json && [ -z "$(git status --porcelain -- estate-fingerprint.json)" ]; then
-            echo "changed=false" >> "$GITHUB_OUTPUT"
-            echo "estate unchanged since the last committed baseline — staying silent"
-          else
-            echo "changed=true" >> "$GITHUB_OUTPUT"
-            echo "estate changed since the last committed baseline"
-          fi
+          python - <<'EOF'
+          import json, os, subprocess
+
+          # The diff ignores fields that roll week over week even for an
+          # unchanged estate (generated_at; idle-day counts inside the per-repo
+          # score and verdict reasons; transient fetch notes). Everything
+          # semantic — repo set, families, heads, verdicts, risks — is part of
+          # the diff. A raw byte-diff of estate.json would be non-empty every
+          # week from the timestamp alone and would file an issue every Monday,
+          # breaking "silent weeks stay silent".
+          TOP_VOLATILE = {"generated_at", "token_mode", "dry_run", "fetch_notes", "advisory_note"}
+          REPO_VOLATILE = {"score", "verdict_reason", "notes"}
+
+          def project(raw):
+              state = json.loads(raw)
+              for key in TOP_VOLATILE:
+                  state.pop(key, None)
+              for repo in state.get("repos", []):
+                  for key in REPO_VOLATILE:
+                      repo.pop(key, None)
+              return json.dumps(state, sort_keys=True, indent=1)
+
+          new = project(open("estate.json", encoding="utf-8").read())
+          baseline = subprocess.run(["git", "show", "HEAD:estate.json"], capture_output=True)
+          if baseline.returncode != 0:
+              changed = True  # no committed baseline yet — first run reports
+          else:
+              changed = project(baseline.stdout) != new
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as out:
+              out.write("changed=%s\n" % ("true" if changed else "false"))
+          print("estate changed since the last committed baseline" if changed
+                else "estate unchanged since the last committed baseline — staying silent")
+          EOF
 
       - name: Open the estate issue (exactly one, only on change)
         if: steps.change.outputs.changed == 'true'
@@ -95,7 +111,7 @@ jobs:
         run: |
           git config user.name "heirloom[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add estate.json estate.md estate-fingerprint.json
+          git add estate.json estate.md
           if git diff --cached --quiet; then
             echo "nothing to commit"
           else

@@ -98,50 +98,6 @@ def render_json(state: dict) -> str:
     return json.dumps(state, indent=2, ensure_ascii=False) + "\n"
 
 
-_FINGERPRINT_REPO_FIELDS = (
-    "name",
-    "private",
-    "archived",
-    "fork",
-    "default_branch",
-    "created_at",
-    "pushed_at",
-    "stem",
-    "family",
-    "is_head",
-    "verdict",
-)
-
-
-def render_fingerprint(state: dict) -> str:
-    """Byte-stable projection of the estate for change detection.
-
-    Excludes everything that rolls week over week (generated_at, score points,
-    verdict reasons with idle-day counts, fetch notes, dry_run, token mode),
-    so an UNCHANGED estate yields an identical file. The weekly Action diffs
-    this file — diffing raw estate.json would fire an issue every week purely
-    from the timestamp. Verdict flips, repo additions/removals, family and
-    risk changes DO move the fingerprint.
-    """
-    fingerprint = {
-        "tool": "heirloom",
-        "fingerprint_version": 1,
-        "owner": state["owner"],
-        "counts": state["counts"],
-        "families": [
-            {"stem": f["stem"], "head": f["head"], "members": f["members"]}
-            for f in state["families"]
-        ],
-        "strays": state["strays"],
-        "repos": [{k: r.get(k) for k in _FINGERPRINT_REPO_FIELDS} for r in state["repos"]],
-        "risks": [
-            {"id": r["id"], "severity": r["severity"], "title": r["title"], "repos": r["repos"]}
-            for r in state["risks"]
-        ],
-    }
-    return json.dumps(fingerprint, indent=2, ensure_ascii=False, sort_keys=True) + "\n"
-
-
 def _repo_row(repo: dict) -> str:
     """One markdown table row. ``repo`` is a repo_json() dict (from state['repos'])."""
     name = repo.get("name", "?")

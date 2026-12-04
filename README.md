@@ -6,11 +6,14 @@ account's repos into **lineages** (families of the same project), elects a
 verdicts with the reasoning attached. It runs as a weekly GitHub Action that
 files exactly **one issue** — and only when the estate actually changed.
 
-> **Advisory only — this is a hard guarantee.** Heirloom only ever performs
-> read-only `GET` requests against the GitHub REST API. It never archives,
-> merges, deletes, renames or modifies any repository, issue or setting. Every
-> verdict is a recommendation for the owner; nothing is executed. The same
-> statement is printed in the header of every report it produces.
+> **Advisory only — this is a hard guarantee about the tool.** Heirloom only
+> ever performs read-only `GET` requests against the GitHub REST API: it never
+> archives, merges, deletes, renames or modifies any repository or its
+> settings, and it files nothing. The one write anywhere in this repository is
+> the companion Action's **single weekly issue** — created with `gh` exactly as
+> the design calls for — and it touches issues, never repository content.
+> Every verdict is a recommendation for the owner; nothing is executed. The
+> same guarantee is printed in the header of every report the tool produces.
 
 ## Install
 
@@ -42,9 +45,9 @@ private repos are then simply missing, never guessed. When the token belongs to
 Example (first live audit of this account, 2026-12-04):
 
 ```console
-$ python -m heirloom audit --owner creativefactoryops-yules --json estate.json --md estate.md --fingerprint estate-fingerprint.json
+$ python -m heirloom audit --owner creativefactoryops-yules --json estate.json --md estate.md
 heirloom: 68 repos · 12 families + 39 strays · KEEP 38 / MERGE 12 / ARCHIVE 17 / DELETE 1
-heirloom: wrote estate.md, estate.json, estate-fingerprint.json
+heirloom: wrote estate.md, estate.json
 heirloom: advisory only — nothing was executed against GitHub.
 ```
 
@@ -70,7 +73,11 @@ repo was created mid-session — the audit now watches itself.)
 Guards baked into the normaliser: uuid-ish ids (`-ai-9254d`, `-a1b2c`) must
 contain a digit, so real words (`della-squad`, `focus-fairy-buddy`,
 `della-ai-squad`) survive; numeric suffixes are 1–2 digits (`-2`, `-3`, `-12`),
-so year-like tails (`estate-2026`) keep their shape.
+so year-like tails (`estate-2026`) keep their shape. The digit requirement in
+the trailing-id rule is deliberate: without it `stitch-desk` would normalise
+to `stitch`, and its one-token stem would contain `stitch-upholstery`'s token
+set — falsely merging the explicitly-separate upholstery product into the
+stitchdesk family via signal (c).
 
 **Head election (max 100):**
 
@@ -134,22 +141,22 @@ stitchdesk: name-ratio 0.95_
 `.github/workflows/estate.yml` runs every **Monday 13:00 UTC** plus manual
 `workflow_dispatch` (input `dry_run`, default `true`). Steps: checkout →
 Python 3.12 → `python -m heirloom audit --owner ${{ github.repository_owner }}
---json estate.json --md estate.md --fingerprint estate-fingerprint.json
-[--dry-run]` → **diff the committed `estate-fingerprint.json`** → only if the
-diff is non-empty, open exactly **one** issue titled `Estate — <YYYY-MM-DD>`
-containing the markdown report (via `gh` CLI with `GITHUB_TOKEN`). With
-`dry_run=true` the audit itself is marked dry-run, the issue step is skipped
-and prints what it **would** have filed. Silent weeks stay silent: after a real
-(non-dry) run the workflow commits the refreshed baseline files back to the
-default branch, so the next run diffs against the new normal.
+--json estate.json --md estate.md` → **diff against the previously committed
+`estate.json`** → only if the diff is non-empty, open exactly **one** issue
+titled `Estate — <YYYY-MM-DD>` containing the markdown report (via `gh` CLI
+with `GITHUB_TOKEN`). With `dry_run=true` the issue step is skipped and prints
+what it **would** have filed. Silent weeks stay silent: after a real (non-dry)
+run the workflow commits the refreshed `estate.json`/`estate.md` baseline back
+to the default branch, so the next run diffs against the new normal.
 
-Why the gate diffs a fingerprint and not `estate.json` itself: the full model
-embeds `generated_at` and rolling day counts (idle days, reason wording), so a
-raw diff would be non-empty every single week. `estate-fingerprint.json` is a
-stable projection — repo set, families, heads, verdicts, risks — that is
-byte-identical week over week for an unchanged estate, and moves exactly when
-something worth an issue happens (verdict flips, repos added/removed, family or
-risk changes).
+One deliberate nuance in the diff step: the comparison filters the fields that
+roll week over week even for an unchanged estate — `generated_at`, the
+per-repo score (idle-day counts), verdict reasons (day counts) and transient
+fetch notes. A raw byte-diff of `estate.json` would be non-empty every single
+week from the timestamp alone, which would file an issue every Monday and
+break "silent weeks stay silent". The filtered diff still moves on everything
+semantic: repo additions/removals, family membership, head flips, verdict
+changes, risk changes.
 
 Setup:
 
@@ -205,7 +212,7 @@ already on; Add file → Create new file) and the weekly cadence is live.
 ## Development
 
 ```bash
-python -m unittest discover   # 37 tests: cluster, score, report
+python -m unittest discover   # 36 tests: cluster, score, report
 ```
 
 Layout: `heirloom/fetch.py` (REST + rate-limit handling), `heirloom/cluster.py`

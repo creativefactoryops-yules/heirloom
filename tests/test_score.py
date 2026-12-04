@@ -1,7 +1,7 @@
 """Unit tests for heirloom.score — head election, verdicts, risks."""
 
 import unittest
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 
 from heirloom.cluster import cluster
 from heirloom.score import analyse, compute_risks, score_repo
@@ -170,6 +170,25 @@ class TestRisks(unittest.TestCase):
         self.assertEqual(twin[0]["severity"], "MEDIUM")
         self.assertIn("veritex-", twin[0]["repos"])
         self.assertIn("collision copy", twin[0]["detail"])
+
+    def test_burst_reports_the_120s_window_not_the_chain_span(self):
+        # 4 repos chained by <=120s gaps but spanning 142s end to end: the risk
+        # must report the qualifying 3-repo/80s window, not "4 within 142s"
+        base = datetime(2026, 11, 6, 20, 28, 2, tzinfo=timezone.utc)
+        repos = [
+            mk(
+                f"burst-{name}",
+                created=(base + timedelta(seconds=off)).strftime("%Y-%m-%dT%H:%M:%SZ"),
+                pushed="2026-11-06T20:30:00Z",
+            )
+            for name, off in zip(("alpha", "beta", "gamma", "delta"), (0, 40, 80, 142))
+        ]
+        risks = compute_risks(analyse_repos(repos))
+        bursts = [r for r in risks if r["id"] == "bulk_scaffold_burst"]
+        self.assertEqual(len(bursts), 1)
+        self.assertIn("3 repos created within 80s (inside the 120s window)", bursts[0]["detail"])
+        self.assertIn("+1 more in the same session, 142s end to end", bursts[0]["detail"])
+        self.assertEqual(len(bursts[0]["repos"]), 4)
 
     def test_no_delete_risk_for_public_pair_sharing_tree(self):
         # two PUBLIC repos sharing a tree merge into a family but are NOT a leak
