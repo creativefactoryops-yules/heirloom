@@ -1,10 +1,10 @@
 # Repository estate — creativefactoryops-yules
 
-_Generated 2026-12-04T13:16:48Z by Heirloom 1.0.0 · token mode: authenticated as creativefactoryops-yules — full estate, private repos included_
+_Generated 2026-12-04T13:32:21Z by Heirloom 1.0.0 · token mode: authenticated as creativefactoryops-yules — full estate, private repos included_
 
 > **Advisory only.** Heirloom is advisory only — it never executes anything against GitHub. No repository is archived, merged or deleted by this tool; every verdict below is a recommendation with its reasoning attached.
 
-**Totals:** 67 repos · 12 families (29 repos in families) + 38 strays · 12 heads · KEEP 37 · MERGE-INTO-HEAD 9 · ARCHIVE 18 · DELETE 3 · private 19 / public 48
+**Totals:** 68 repos · 12 families (29 repos in families) + 39 strays · 12 heads · KEEP 38 · MERGE-INTO-HEAD 12 · ARCHIVE 17 · DELETE 1 · private 19 / public 49
 
 ## Families
 
@@ -26,7 +26,7 @@ _Merged by: NEXUS-A1000 ↔ nexus-ai-deploy-1: token-overlap 1/1; NEXUS-A1000 �
 
 | repo | private | default branch | last push | score | verdict | reason |
 |------|---------|----------------|-----------|-------|---------|--------|
-| [`NEXUS-A1000`](https://github.com/creativefactoryops-yules/NEXUS-A1000) | no | main | 2026-05-01 | 15 | **DELETE** | abandoned scaffold: no commits in 180d+ (idle 216d), no README |
+| [`NEXUS-A1000`](https://github.com/creativefactoryops-yules/NEXUS-A1000) | no | main | 2026-05-01 | 15 | **MERGE-INTO-HEAD** | pushed 31d before the head (within the 90d merge window) — merge any unique work into nexus-ai-toronto123 |
 | [`nexus-ai-deploy-1`](https://github.com/creativefactoryops-yules/nexus-ai-deploy-1) | yes | main | 2026-05-05 | 25 | **MERGE-INTO-HEAD** | pushed 27d before the head (within the 90d merge window) — merge any unique work into nexus-ai-toronto123 |
 | [`nexus-ai-toronto123`](https://github.com/creativefactoryops-yules/nexus-ai-toronto123) | no | main | 2026-06-01 | 25 | **KEEP** | elected head of family — score 25/100 (recency 10, readme 10, ci 0, commits90d 0, size 0, main 5) |
 | [`Nexus.botforge`](https://github.com/creativefactoryops-yules/Nexus.botforge) | no | main | 2026-05-02 | 25 | **MERGE-INTO-HEAD** | pushed 30d before the head (within the 90d merge window) — merge any unique work into nexus-ai-toronto123 |
@@ -65,7 +65,7 @@ _Merged by: Logocraft-ai ↔ logocraft-ai-9254d: token-overlap 1/1_
 | repo | private | default branch | last push | score | verdict | reason |
 |------|---------|----------------|-----------|-------|---------|--------|
 | [`Logocraft-ai`](https://github.com/creativefactoryops-yules/Logocraft-ai) | no | main | 2026-07-16 | 35 | **KEEP** | elected head of family — score 35/100 (recency 20, readme 10, ci 0, commits90d 0, size 0, main 5) |
-| [`logocraft-ai-9254d`](https://github.com/creativefactoryops-yules/logocraft-ai-9254d) | no | main | 2026-05-06 | 15 | **DELETE** | abandoned scaffold: no commits in 180d+ (idle 212d), no README |
+| [`logocraft-ai-9254d`](https://github.com/creativefactoryops-yules/logocraft-ai-9254d) | no | main | 2026-05-06 | 15 | **MERGE-INTO-HEAD** | pushed 71d before the head (within the 90d merge window) — merge any unique work into Logocraft-ai |
 
 ### Family `neural-codex` — 2 repos — head `neural-codex`
 
@@ -82,7 +82,7 @@ _Merged by: nova-backend ↔ nova-v2: token-overlap 1/1_
 
 | repo | private | default branch | last push | score | verdict | reason |
 |------|---------|----------------|-----------|-------|---------|--------|
-| [`nova-backend`](https://github.com/creativefactoryops-yules/nova-backend) | yes | main | 2026-06-02 | 25 | **ARCHIVE** | dormant 185d — 157d behind the head, beyond the 90d merge window |
+| [`nova-backend`](https://github.com/creativefactoryops-yules/nova-backend) | yes | main | 2026-06-02 | 25 | **ARCHIVE** | dormant 185d — but has a README — not an abandoned scaffold, 157d behind the head, beyond the 90d merge window |
 | [`nova-v2`](https://github.com/creativefactoryops-yules/nova-v2) | no | main | 2026-11-06 | 61 | **KEEP** | elected head of family — score 61/100 (recency 40, readme 10, ci 0, commits90d 6, size 0, main 5) |
 
 ### Family `operate-rag` — 2 repos — head `operate-rag`
@@ -118,13 +118,14 @@ _Merged by: Xena ↔ xena-build.you: token-overlap 1/1_
 
 | repo | private | default branch | last push | score | verdict | reason |
 |------|---------|----------------|-----------|-------|---------|--------|
-| [`Xena`](https://github.com/creativefactoryops-yules/Xena) | yes | main | 2026-05-16 | 15 | **ARCHIVE** | stale scaffold (idle 202d, no README) — private repo, DELETE withheld (a private repo is never recommended DELETE) |
+| [`Xena`](https://github.com/creativefactoryops-yules/Xena) | yes | main | 2026-05-16 | 15 | **MERGE-INTO-HEAD** | pushed 48d before the head (within the 90d merge window) — merge any unique work into xena-build.you |
 | [`xena-build.you`](https://github.com/creativefactoryops-yules/xena-build.you) | yes | main | 2026-07-03 | 25 | **KEEP** | elected head of family — score 25/100 (recency 20, readme 0, ci 0, commits90d 0, size 0, main 5) |
 
 ## Strays (unclustered singletons)
 
 | repo | private | default branch | last push | score | verdict | reason |
 |------|---------|----------------|-----------|-------|---------|--------|
+| [`heirloom`](https://github.com/creativefactoryops-yules/heirloom) | no | main | 2026-12-04 | 59 | **KEEP** | singleton family with recent pushes — last push 0d ago |
 | [`workspace`](https://github.com/creativefactoryops-yules/workspace) | yes | main | 2026-12-04 | 47 | **KEEP** | singleton family with recent pushes — last push 0d ago |
 | [`twin-studio`](https://github.com/creativefactoryops-yules/twin-studio) | no | main | 2026-12-04 | 65 | **KEEP** | singleton family with recent pushes — last push 0d ago |
 | [`dollhause-arcana`](https://github.com/creativefactoryops-yules/dollhause-arcana) | no | main | 2026-11-20 | 61 | **KEEP** | singleton family with recent pushes — last push 13d ago |
@@ -175,4 +176,4 @@ _Merged by: Xena ↔ xena-build.you: token-overlap 1/1_
 - **LOW · dominant branch drift** — 1 repos default to a branch other than `main` (or have no default branch): `stitchdesk-app`.
 - **LOW · stale private repos** — 11 private repos not pushed in 180d: `GRAPHO-verse-ology` (185d idle), `SIMPLE-BODY-double-v1_files` (185d idle), `Xena` (202d idle), `adhdivergent-apps` (185d idle), `execyul-premium-` (232d idle), `nextjs-openai-doc-search-starter` (216d idle), `nextjs-with-supabase` (184d idle), `nexus-ai-deploy-1` (213d idle), `nova-backend` (185d idle), `safeharbour-toronto` (225d idle), `stitch-upholstery` (232d idle).
 
-_Heirloom 1.0.0 · advisory output only · generated 2026-12-04T13:16:48Z_
+_Heirloom 1.0.0 · advisory output only · generated 2026-12-04T13:32:21Z_

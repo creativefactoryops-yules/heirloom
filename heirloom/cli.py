@@ -9,7 +9,7 @@ from datetime import datetime, timezone
 from . import __version__
 from .cluster import cluster
 from .fetch import GitHubClient, HeirloomError, get_token
-from .report import build_state, render_json, render_markdown
+from .report import build_state, render_fingerprint, render_json, render_markdown
 from .score import analyse, compute_risks
 
 
@@ -41,12 +41,20 @@ def build_parser() -> argparse.ArgumentParser:
     )
     audit.add_argument("--json", metavar="PATH", help="write the machine-readable model to PATH ('-' = stdout)")
     audit.add_argument("--md", metavar="PATH", help="write the markdown report to PATH ('-' = stdout; default: stdout)")
+    audit.add_argument(
+        "--fingerprint",
+        metavar="PATH",
+        help="write the stable change-detection projection to PATH (the weekly Action diffs this, not estate.json)",
+    )
     return parser
 
 
 def _write(path: str, text: str) -> None:
-    with open(path, "w", encoding="utf-8") as handle:
-        handle.write(text)
+    try:
+        with open(path, "w", encoding="utf-8") as handle:
+            handle.write(text)
+    except OSError as err:
+        raise HeirloomError(f"cannot write {path}: {err}") from err
 
 
 def cmd_audit(args) -> int:
@@ -69,6 +77,7 @@ def cmd_audit(args) -> int:
     state = build_state(args.owner, token_mode, args.dry_run, analysis, risks, now, client.notes)
     md = render_markdown(state)
     js = render_json(state)
+    fp = render_fingerprint(state)
 
     if args.md and args.md != "-":
         _write(args.md, md)
@@ -78,10 +87,14 @@ def cmd_audit(args) -> int:
         sys.stdout.write(js)
     elif args.json:
         _write(args.json, js)
+    if args.fingerprint == "-":
+        sys.stdout.write(fp)
+    elif args.fingerprint:
+        _write(args.fingerprint, fp)
 
     counts = state["counts"]
     written = [
-        p for p in (args.md, args.json) if p and p != "-"
+        p for p in (args.md, args.json, args.fingerprint) if p and p != "-"
     ]
     print(
         f"heirloom: {counts['total_repos']} repos · {counts['families']} families + "

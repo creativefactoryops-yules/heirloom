@@ -111,6 +111,31 @@ class TestVerdicts(unittest.TestCase):
         analysis = analyse_repos([stray])
         self.assertEqual(analysis.repos[0]["heirloom_verdict"], "DELETE")
 
+    def test_unknown_push_date_singleton_never_deletes(self):
+        stray = mk("mystery", pushed=None, readme=False)
+        analysis = analyse_repos([stray])
+        self.assertEqual(analysis.repos[0]["heirloom_verdict"], "ARCHIVE")
+        self.assertIn("unverified", analysis.repos[0]["heirloom_verdict_reason"])
+
+    def test_readme_unknown_withholds_delete(self):
+        # a fetch failure must never fabricate DELETE evidence
+        head = mk("fresh-app", pushed="2026-11-25T00:00:00Z", commits=12)
+        member = mk("fresh-app-old", pushed="2026-02-01T00:00:00Z", readme=False)
+        member["heirloom_has_readme"] = None  # enrichment failed — unverified
+        analysis = analyse_repos([head, member])
+        by_name = {r["name"]: r for r in analysis.repos}
+        self.assertEqual(by_name["fresh-app-old"]["heirloom_verdict"], "ARCHIVE")
+        self.assertIn("unverified", by_name["fresh-app-old"]["heirloom_verdict_reason"])
+
+    def test_merge_window_beats_stale_delete(self):
+        # spec rule order: MERGE (within 90d of the head) is evaluated BEFORE
+        # the abandoned-scaffold DELETE — a member of a dormant family merges
+        head = mk("dormant-head", pushed="2026-08-26T00:00:00Z", readme=True)
+        member = mk("dormant-head-old", pushed="2026-06-01T00:00:00Z", readme=False)
+        analysis = analyse_repos([head, member])
+        by_name = {r["name"]: r for r in analysis.repos}
+        self.assertEqual(by_name["dormant-head-old"]["heirloom_verdict"], "MERGE-INTO-HEAD")
+
     def test_every_repo_has_verdict_and_reason(self):
         repos = [
             mk("fresh-app", pushed="2026-11-25T00:00:00Z", commits=12),

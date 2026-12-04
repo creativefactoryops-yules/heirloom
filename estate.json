@@ -1,23 +1,23 @@
 {
   "tool": "heirloom",
   "version": "1.0.0",
-  "generated_at": "2026-12-04T13:16:48Z",
+  "generated_at": "2026-12-04T13:32:21Z",
   "owner": "creativefactoryops-yules",
   "token_mode": "authenticated as creativefactoryops-yules — full estate, private repos included",
   "dry_run": false,
   "advisory_only": true,
   "advisory_note": "Heirloom is advisory only — it never executes anything against GitHub. No repository is archived, merged or deleted by this tool; every verdict below is a recommendation with its reasoning attached.",
   "counts": {
-    "total_repos": 67,
+    "total_repos": 68,
     "families": 12,
-    "strays": 38,
+    "strays": 39,
     "heads": 12,
-    "keep": 37,
-    "merge_into_head": 9,
-    "archive": 18,
-    "delete": 3,
+    "keep": 38,
+    "merge_into_head": 12,
+    "archive": 17,
+    "delete": 1,
     "private": 19,
-    "public": 48
+    "public": 49
   },
   "families": [
     {
@@ -341,6 +341,7 @@
     "focus-fairy-buddy",
     "forcefolio-agent-hub",
     "GRAPHO-verse-ology",
+    "heirloom",
     "jungle-budgie",
     "mochi.adhd",
     "mood-voice",
@@ -1147,6 +1148,40 @@
       "notes": []
     },
     {
+      "name": "heirloom",
+      "full_name": "creativefactoryops-yules/heirloom",
+      "html_url": "https://github.com/creativefactoryops-yules/heirloom",
+      "private": false,
+      "archived": false,
+      "fork": false,
+      "default_branch": "main",
+      "created_at": "2026-12-04T13:21:23Z",
+      "pushed_at": "2026-12-04T13:23:14Z",
+      "size_kb": 0,
+      "stem": "heirloom",
+      "family": null,
+      "is_head": false,
+      "head_sha": "e15e51942878809e58a0f83721d70f34b4086e69",
+      "tree_sha": "9a3c8c75c094ac8c7495ec61bbdc676ef7724ab4",
+      "has_readme": true,
+      "has_ci": false,
+      "commits_90d": 2,
+      "score": {
+        "recency": 40,
+        "readme": 10,
+        "ci": 0,
+        "commits_90d": 4,
+        "size": 0,
+        "main_branch": 5,
+        "total": 59,
+        "days_idle": 0,
+        "commits_90d_count": 2
+      },
+      "verdict": "KEEP",
+      "verdict_reason": "singleton family with recent pushes — last push 0d ago",
+      "notes": []
+    },
+    {
       "name": "jungle-budgie",
       "full_name": "creativefactoryops-yules/jungle-budgie",
       "html_url": "https://github.com/creativefactoryops-yules/jungle-budgie",
@@ -1244,8 +1279,8 @@
         "days_idle": 212,
         "commits_90d_count": 0
       },
-      "verdict": "DELETE",
-      "verdict_reason": "abandoned scaffold: no commits in 180d+ (idle 212d), no README",
+      "verdict": "MERGE-INTO-HEAD",
+      "verdict_reason": "pushed 71d before the head (within the 90d merge window) — merge any unique work into Logocraft-ai",
       "notes": []
     },
     {
@@ -1550,8 +1585,8 @@
         "days_idle": 216,
         "commits_90d_count": 0
       },
-      "verdict": "DELETE",
-      "verdict_reason": "abandoned scaffold: no commits in 180d+ (idle 216d), no README",
+      "verdict": "MERGE-INTO-HEAD",
+      "verdict_reason": "pushed 31d before the head (within the 90d merge window) — merge any unique work into nexus-ai-toronto123",
       "notes": []
     },
     {
@@ -1687,7 +1722,7 @@
         "commits_90d_count": 0
       },
       "verdict": "ARCHIVE",
-      "verdict_reason": "dormant 185d — 157d behind the head, beyond the 90d merge window",
+      "verdict_reason": "dormant 185d — but has a README — not an abandoned scaffold, 157d behind the head, beyond the 90d merge window",
       "notes": []
     },
     {
@@ -2414,7 +2449,7 @@
       "default_branch": "main",
       "created_at": "2026-11-07T16:30:33Z",
       "pushed_at": "2026-12-04T13:00:30Z",
-      "size_kb": 19,
+      "size_kb": 59,
       "stem": "twin-studio",
       "family": null,
       "is_head": false,
@@ -2515,7 +2550,7 @@
       "fork": false,
       "default_branch": "main",
       "created_at": "2026-11-15T06:47:47Z",
-      "pushed_at": "2026-12-04T13:10:36Z",
+      "pushed_at": "2026-12-04T13:20:42Z",
       "size_kb": 29,
       "stem": "workspace",
       "family": null,
@@ -2570,8 +2605,8 @@
         "days_idle": 202,
         "commits_90d_count": 0
       },
-      "verdict": "ARCHIVE",
-      "verdict_reason": "stale scaffold (idle 202d, no README) — private repo, DELETE withheld (a private repo is never recommended DELETE)",
+      "verdict": "MERGE-INTO-HEAD",
+      "verdict_reason": "pushed 48d before the head (within the 90d merge window) — merge any unique work into xena-build.you",
       "notes": []
     },
     {

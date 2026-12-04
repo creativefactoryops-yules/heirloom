@@ -1,8 +1,12 @@
 name: Estate audit
 
 # Heirloom weekly run: audits the repo estate and files exactly ONE issue, only
-# when the estate changed since the last committed baseline (estate.json).
-# Silent weeks stay silent: the committed baseline is refreshed in the same run.
+# when the estate changed since the last committed baseline. Silent weeks stay
+# silent: the committed baseline is refreshed in the same run.
+#
+# The change gate diffs estate-fingerprint.json — a stable projection of the
+# estate (repo set, families, verdicts, risks) — NOT raw estate.json, which
+# embeds generated_at and rolling day counts and would differ every week.
 
 on:
   schedule:
@@ -15,7 +19,7 @@ on:
         default: true
 
 permissions:
-  contents: write # refresh the committed estate.json / estate.md baseline
+  contents: write # refresh the committed estate baseline files
   issues: write # open the weekly estate issue
 
 concurrency:
@@ -26,7 +30,7 @@ jobs:
   audit:
     runs-on: ubuntu-latest
     steps:
-      - name: Check out (brings the last committed estate.json baseline)
+      - name: Check out (brings the last committed estate baseline)
         uses: actions/checkout@v4
 
       - name: Set up Python 3.12
@@ -38,18 +42,26 @@ jobs:
         env:
           # HEIRLOOM_TOKEN (optional classic PAT with `repo` scope) lets the audit
           # see the owner's private repos; otherwise it falls back to the
-          # repo-scoped GITHUB_TOKEN and audits public repos only (stated in the report).
+          # repo-scoped GITHUB_TOKEN and audits public repos only (stated in the
+          # report). NOTE: with HEIRLOOM_TOKEN set, the issue filed below lists
+          # private repos and is publicly readable — see README "Limits".
           GITHUB_TOKEN: ${{ secrets.HEIRLOOM_TOKEN || secrets.GITHUB_TOKEN }}
         run: |
+          EXTRA=""
+          if [ "${{ inputs.dry_run }}" = "true" ]; then
+            EXTRA="--dry-run"
+          fi
           python -m heirloom audit \
             --owner "${{ github.repository_owner }}" \
             --json estate.json \
-            --md estate.md
+            --md estate.md \
+            --fingerprint estate-fingerprint.json \
+            $EXTRA
 
       - name: Detect estate change
         id: change
         run: |
-          if git diff --quiet -- estate.json && [ -z "$(git status --porcelain -- estate.json)" ]; then
+          if git diff --quiet -- estate-fingerprint.json && [ -z "$(git status --porcelain -- estate-fingerprint.json)" ]; then
             echo "changed=false" >> "$GITHUB_OUTPUT"
             echo "estate unchanged since the last committed baseline — staying silent"
           else
@@ -83,7 +95,7 @@ jobs:
         run: |
           git config user.name "heirloom[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add estate.json estate.md
+          git add estate.json estate.md estate-fingerprint.json
           if git diff --cached --quiet; then
             echo "nothing to commit"
           else

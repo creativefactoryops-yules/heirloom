@@ -42,11 +42,14 @@ private repos are then simply missing, never guessed. When the token belongs to
 Example (first live audit of this account, 2026-12-04):
 
 ```console
-$ python -m heirloom audit --owner creativefactoryops-yules --json estate.json --md estate.md
-heirloom: 67 repos · 12 families + 38 strays · KEEP 37 / MERGE 9 / ARCHIVE 18 / DELETE 3
-heirloom: wrote estate.md, estate.json
+$ python -m heirloom audit --owner creativefactoryops-yules --json estate.json --md estate.md --fingerprint estate-fingerprint.json
+heirloom: 68 repos · 12 families + 39 strays · KEEP 38 / MERGE 12 / ARCHIVE 17 / DELETE 1
+heirloom: wrote estate.md, estate.json, estate-fingerprint.json
 heirloom: advisory only — nothing was executed against GitHub.
 ```
+
+(67 repos at the first pass; the count grew by one when Heirloom's own public
+repo was created mid-session — the audit now watches itself.)
 
 ## How it works
 
@@ -63,6 +66,11 @@ heirloom: advisory only — nothing was executed against GitHub.
 3. **Name similarity** — `difflib.SequenceMatcher` ratio ≥ 0.8 on the stems, or
    token-overlap (overlap coefficient |A∩B|/min(|A|,|B|)) ≥ 0.8 on the stems'
    token sets.
+
+Guards baked into the normaliser: uuid-ish ids (`-ai-9254d`, `-a1b2c`) must
+contain a digit, so real words (`della-squad`, `focus-fairy-buddy`,
+`della-ai-squad`) survive; numeric suffixes are 1–2 digits (`-2`, `-3`, `-12`),
+so year-like tails (`estate-2026`) keep their shape.
 
 **Head election (max 100):**
 
@@ -88,6 +96,13 @@ emitted per repo in `estate.json`.
 - a **private repo is never recommended DELETE** — it degrades to `ARCHIVE`
   with the withholding stated in the reason
 - a singleton family with recent pushes → `KEEP`
+
+Rules are evaluated in the listed order: a member that matches BOTH the 90-day
+merge window and the abandoned-scaffold pattern **merges** rather than deletes
+(consolidation wins over demolition when the family is merely dormant). And a
+repo whose README status or push date is **unverified** (fetch failure) is
+never recommended DELETE either — absent evidence never becomes delete
+evidence; it degrades to `ARCHIVE` with "status unverified" in the reason.
 
 **Risk checks (Risks section, each with a severity):** public/private leak
 probe (repos sharing a tree SHA across visibility → HIGH), collision twins (a
@@ -119,13 +134,22 @@ stitchdesk: name-ratio 0.95_
 `.github/workflows/estate.yml` runs every **Monday 13:00 UTC** plus manual
 `workflow_dispatch` (input `dry_run`, default `true`). Steps: checkout →
 Python 3.12 → `python -m heirloom audit --owner ${{ github.repository_owner }}
---json estate.json --md estate.md` → **diff against the previously committed
-`estate.json`** → only if the diff is non-empty, open exactly **one** issue
-titled `Estate — <YYYY-MM-DD>` containing the markdown report (via `gh` CLI
-with `GITHUB_TOKEN`). With `dry_run=true` the issue step is skipped and prints
-what it **would** have filed. Silent weeks stay silent: after a real (non-dry)
-run the workflow commits the refreshed `estate.json`/`estate.md` baseline back
-to the default branch, so the next run diffs against the new normal.
+--json estate.json --md estate.md --fingerprint estate-fingerprint.json
+[--dry-run]` → **diff the committed `estate-fingerprint.json`** → only if the
+diff is non-empty, open exactly **one** issue titled `Estate — <YYYY-MM-DD>`
+containing the markdown report (via `gh` CLI with `GITHUB_TOKEN`). With
+`dry_run=true` the audit itself is marked dry-run, the issue step is skipped
+and prints what it **would** have filed. Silent weeks stay silent: after a real
+(non-dry) run the workflow commits the refreshed baseline files back to the
+default branch, so the next run diffs against the new normal.
+
+Why the gate diffs a fingerprint and not `estate.json` itself: the full model
+embeds `generated_at` and rolling day counts (idle days, reason wording), so a
+raw diff would be non-empty every single week. `estate-fingerprint.json` is a
+stable projection — repo set, families, heads, verdicts, risks — that is
+byte-identical week over week for an unchanged estate, and moves exactly when
+something worth an issue happens (verdict flips, repos added/removed, family or
+risk changes).
 
 Setup:
 
@@ -134,7 +158,11 @@ Setup:
 2. The Actions-provided `GITHUB_TOKEN` is repo-scoped and cannot list your other
    private repos — the Action then audits public repos only and says so in the
    report. For the full estate, add a classic PAT with `repo` (read) scope as
-   the `HEIRLOOM_TOKEN` secret; the workflow prefers it automatically.
+   the `HEIRLOOM_TOKEN` secret; the workflow prefers it automatically. **But
+   note:** with `HEIRLOOM_TOKEN` set, the weekly issue (filed in this public
+   repo, publicly readable) would list your private repos and their metadata —
+   either accept that, run the Action public-only (the default), or make this
+   repo private.
 3. The baseline commit-back needs the repo's Actions workflow permissions set
    to "Read and write" (Settings → Actions → General → Workflow permissions);
    if the push is refused, the issue is still filed and a warning is printed.
@@ -161,16 +189,23 @@ already on; Add file → Create new file) and the weekly cadence is live.
 - `pushed_at` proxies for activity; commit counts cap at 300 per 90d window.
 - Empty repositories have no default-branch head/tree, so the SHA signal is
   unavailable for them (noted per repo).
+- The committed baseline (`estate.json`) lists private repo names and
+  metadata — making THIS repo public (as it is) publishes that inventory to
+  anyone who looks; the weekly issue has the same exposure when run with
+  `HEIRLOOM_TOKEN`.
 - Auditing an owner other than the token identity lists that owner's public
   repos only (plus, with `--include-private`, private repos you collaborate
   on) — another account's private repos are not enumerable, by design.
+- Repo listing pagination is capped at 50 pages (5,000 repos) per endpoint.
 - The bulk-scaffold burst check keys on `created_at`, not `pushed_at`: a cohort
-  bulk-pushed in one window but created weeks apart does not fire it.
+  bulk-pushed in one window but created weeks apart does not fire it (this
+  account's "June 1 scaffolds" were created in April and pushed in one
+  15-second window, so they correctly do not fire it).
 
 ## Development
 
 ```bash
-python -m unittest discover   # 30 tests: cluster, score, report
+python -m unittest discover   # 37 tests: cluster, score, report
 ```
 
 Layout: `heirloom/fetch.py` (REST + rate-limit handling), `heirloom/cluster.py`

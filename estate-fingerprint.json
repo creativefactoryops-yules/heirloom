@@ -1,0 +1,1131 @@
+{
+  "counts": {
+    "archive": 17,
+    "delete": 1,
+    "families": 12,
+    "heads": 12,
+    "keep": 38,
+    "merge_into_head": 12,
+    "private": 19,
+    "public": 49,
+    "strays": 39,
+    "total_repos": 68
+  },
+  "families": [
+    {
+      "head": "stitchdesk-merged",
+      "members": [
+        "stitch-desk",
+        "stitchdesk",
+        "stitchdesk-app",
+        "stitchdesk-live",
+        "stitchdesk-merged"
+      ],
+      "stem": "stitchdesk"
+    },
+    {
+      "head": "nexus-ai-toronto123",
+      "members": [
+        "NEXUS-A1000",
+        "nexus-ai-deploy-1",
+        "nexus-ai-toronto123",
+        "Nexus.botforge"
+      ],
+      "stem": "nexus-ai-toronto123"
+    },
+    {
+      "head": "Agent0",
+      "members": [
+        "Agent0",
+        "Agent0-N0VAvveb"
+      ],
+      "stem": "agent0"
+    },
+    {
+      "head": "della-effect",
+      "members": [
+        "della-effect",
+        "della-effect-v2.html"
+      ],
+      "stem": "della-effect"
+    },
+    {
+      "head": "eyecode.exe",
+      "members": [
+        "Eyecode.3",
+        "eyecode.exe"
+      ],
+      "stem": "eyecode.exe"
+    },
+    {
+      "head": "Logocraft-ai",
+      "members": [
+        "Logocraft-ai",
+        "logocraft-ai-9254d"
+      ],
+      "stem": "logocraft-ai"
+    },
+    {
+      "head": "neural-codex",
+      "members": [
+        "neural-codex",
+        "NEURAL_CODEX_fixed.html"
+      ],
+      "stem": "neural-codex"
+    },
+    {
+      "head": "nova-v2",
+      "members": [
+        "nova-backend",
+        "nova-v2"
+      ],
+      "stem": "nova"
+    },
+    {
+      "head": "operate-rag",
+      "members": [
+        "operate-rag",
+        "operate-rag-"
+      ],
+      "stem": "operate-rag"
+    },
+    {
+      "head": "osint-workstation",
+      "members": [
+        "osint-workstation",
+        "osint-workstation-"
+      ],
+      "stem": "osint-workstation"
+    },
+    {
+      "head": "veritex",
+      "members": [
+        "veritex",
+        "veritex-"
+      ],
+      "stem": "veritex"
+    },
+    {
+      "head": "xena-build.you",
+      "members": [
+        "Xena",
+        "xena-build.you"
+      ],
+      "stem": "xena-build.you"
+    }
+  ],
+  "fingerprint_version": 1,
+  "owner": "creativefactoryops-yules",
+  "repos": [
+    {
+      "archived": false,
+      "created_at": "2026-04-12T05:19:44Z",
+      "default_branch": "main",
+      "family": null,
+      "fork": false,
+      "is_head": false,
+      "name": "adhdivergent-apps",
+      "private": true,
+      "pushed_at": "2026-06-02T00:51:53Z",
+      "stem": "adhdivergent-apps",
+      "verdict": "ARCHIVE"
+    },
+    {
+      "archived": false,
+      "created_at": "2026-03-26T07:06:46Z",
+      "default_branch": "main",
+      "family": "F03",
+      "fork": false,
+      "is_head": true,
+      "name": "Agent0",
+      "private": false,
+      "pushed_at": "2026-06-18T18:42:45Z",
+      "stem": "agent0",
+      "verdict": "KEEP"
+    },
+    {
+      "archived": false,
+      "created_at": "2026-04-11T15:08:04Z",
+      "default_branch": "main",
+      "family": "F03",
+      "fork": false,
+      "is_head": false,
+      "name": "Agent0-N0VAvveb",
+      "private": false,
+      "pushed_at": "2026-04-11T15:10:36Z",
+      "stem": "agent0-n0vavveb",
+      "verdict": "MERGE-INTO-HEAD"
+    },
+    {
+      "archived": false,
+      "created_at": "2026-06-02T00:05:01Z",
+      "default_branch": "main",
+      "family": null,
+      "fork": false,
+      "is_head": false,
+      "name": "ai-review-responder",
+      "private": false,
+      "pushed_at": "2026-06-18T18:29:09Z",
+      "stem": "ai-review-responder",
+      "verdict": "KEEP"
+    },
+    {
+      "archived": false,
+      "created_at": "2026-06-13T17:52:16Z",
+      "default_branch": "main",
+      "family": null,
+      "fork": false,
+      "is_head": false,
+      "name": "allergerald",
+      "private": false,
+      "pushed_at": "2026-11-06T18:15:50Z",
+      "stem": "allergerald",
+      "verdict": "KEEP"
+    },
+    {
+      "archived": false,
+      "created_at": "2026-05-16T01:13:38Z",
+      "default_branch": "main",
+      "family": null,
+      "fork": false,
+      "is_head": false,
+      "name": "ARTofUPHOLSTERY",
+      "private": true,
+      "pushed_at": "2026-06-18T22:34:47Z",
+      "stem": "artofupholstery",
+      "verdict": "KEEP"
+    },
+    {
+      "archived": false,
+      "created_at": "2026-04-15T20:23:28Z",
+      "default_branch": "main",
+      "family": null,
+      "fork": false,
+      "is_head": false,
+      "name": "Bodydouble",
+      "private": false,
+      "pushed_at": "2026-06-01T23:48:59Z",
+      "stem": "bodydouble",
+      "verdict": "ARCHIVE"
+    },
+    {
+      "archived": false,
+      "created_at": "2026-07-22T02:59:24Z",
+      "default_branch": "main",
+      "family": null,
+      "fork": false,
+      "is_head": false,
+      "name": "brainforce-apk",
+      "private": false,
+      "pushed_at": "2026-08-13T04:29:52Z",
+      "stem": "brainforce",
+      "verdict": "KEEP"
+    },
+    {
+      "archived": false,
+      "created_at": "2026-11-15T06:37:57Z",
+      "default_branch": "main",
+      "family": null,
+      "fork": false,
+      "is_head": false,
+      "name": "buildyou-launcher",
+      "private": false,
+      "pushed_at": "2026-11-15T11:52:00Z",
+      "stem": "buildyou-launcher",
+      "verdict": "KEEP"
+    },
+    {
+      "archived": false,
+      "created_at": "2026-07-08T00:58:25Z",
+      "default_branch": "main",
+      "family": null,
+      "fork": false,
+      "is_head": false,
+      "name": "COMELIEN",
+      "private": false,
+      "pushed_at": "2026-07-08T00:58:26Z",
+      "stem": "comelien",
+      "verdict": "KEEP"
+    },
+    {
+      "archived": false,
+      "created_at": "2026-11-07T00:34:43Z",
+      "default_branch": "main",
+      "family": "F04",
+      "fork": false,
+      "is_head": true,
+      "name": "della-effect",
+      "private": false,
+      "pushed_at": "2026-11-07T01:41:33Z",
+      "stem": "della-effect",
+      "verdict": "KEEP"
+    },
+    {
+      "archived": false,
+      "created_at": "2026-07-16T19:39:29Z",
+      "default_branch": "main",
+      "family": "F04",
+      "fork": false,
+      "is_head": false,
+      "name": "della-effect-v2.html",
+      "private": false,
+      "pushed_at": "2026-07-16T19:39:30Z",
+      "stem": "della-effect",
+      "verdict": "ARCHIVE"
+    },
+    {
+      "archived": false,
+      "created_at": "2026-11-08T22:17:20Z",
+      "default_branch": "main",
+      "family": null,
+      "fork": false,
+      "is_head": false,
+      "name": "della-squad",
+      "private": false,
+      "pushed_at": "2026-11-08T23:23:34Z",
+      "stem": "della-squad",
+      "verdict": "KEEP"
+    },
+    {
+      "archived": false,
+      "created_at": "2026-05-15T17:31:22Z",
+      "default_branch": "main",
+      "family": null,
+      "fork": false,
+      "is_head": false,
+      "name": "deployEXEC",
+      "private": false,
+      "pushed_at": "2026-06-18T22:34:11Z",
+      "stem": "deployexec",
+      "verdict": "KEEP"
+    },
+    {
+      "archived": false,
+      "created_at": "2026-11-20T02:12:35Z",
+      "default_branch": "main",
+      "family": null,
+      "fork": false,
+      "is_head": false,
+      "name": "dollhause-arcana",
+      "private": false,
+      "pushed_at": "2026-11-20T15:32:34Z",
+      "stem": "dollhause-arcana",
+      "verdict": "KEEP"
+    },
+    {
+      "archived": false,
+      "created_at": "2026-04-15T15:37:35Z",
+      "default_branch": "main",
+      "family": null,
+      "fork": false,
+      "is_head": false,
+      "name": "execyul-premium-",
+      "private": true,
+      "pushed_at": "2026-04-15T15:37:35Z",
+      "stem": "execyul-premium",
+      "verdict": "ARCHIVE"
+    },
+    {
+      "archived": false,
+      "created_at": "2026-06-12T03:38:57Z",
+      "default_branch": "main",
+      "family": "F05",
+      "fork": false,
+      "is_head": false,
+      "name": "Eyecode.3",
+      "private": false,
+      "pushed_at": "2026-07-07T17:41:16Z",
+      "stem": "eyecode",
+      "verdict": "MERGE-INTO-HEAD"
+    },
+    {
+      "archived": false,
+      "created_at": "2026-07-01T18:04:47Z",
+      "default_branch": "main",
+      "family": "F05",
+      "fork": false,
+      "is_head": true,
+      "name": "eyecode.exe",
+      "private": true,
+      "pushed_at": "2026-09-15T11:14:57Z",
+      "stem": "eyecode.exe",
+      "verdict": "KEEP"
+    },
+    {
+      "archived": false,
+      "created_at": "2026-09-25T19:24:28Z",
+      "default_branch": "main",
+      "family": null,
+      "fork": false,
+      "is_head": false,
+      "name": "factory--force",
+      "private": false,
+      "pushed_at": "2026-09-25T23:23:54Z",
+      "stem": "factory--force",
+      "verdict": "KEEP"
+    },
+    {
+      "archived": false,
+      "created_at": "2026-10-02T11:56:28Z",
+      "default_branch": "main",
+      "family": null,
+      "fork": false,
+      "is_head": false,
+      "name": "factory-family",
+      "private": false,
+      "pushed_at": "2026-10-03T00:21:58Z",
+      "stem": "factory-family",
+      "verdict": "KEEP"
+    },
+    {
+      "archived": false,
+      "created_at": "2026-05-27T03:49:42Z",
+      "default_branch": "main",
+      "family": null,
+      "fork": false,
+      "is_head": false,
+      "name": "focus-fairy-buddy",
+      "private": false,
+      "pushed_at": "2026-11-10T03:22:17Z",
+      "stem": "focus-fairy-buddy",
+      "verdict": "KEEP"
+    },
+    {
+      "archived": false,
+      "created_at": "2026-11-02T18:12:04Z",
+      "default_branch": "main",
+      "family": null,
+      "fork": false,
+      "is_head": false,
+      "name": "forcefolio-agent-hub",
+      "private": true,
+      "pushed_at": "2026-11-06T18:30:17Z",
+      "stem": "forcefolio-agent-hub",
+      "verdict": "KEEP"
+    },
+    {
+      "archived": false,
+      "created_at": "2026-05-18T04:13:52Z",
+      "default_branch": "main",
+      "family": null,
+      "fork": false,
+      "is_head": false,
+      "name": "GRAPHO-verse-ology",
+      "private": true,
+      "pushed_at": "2026-06-01T21:17:34Z",
+      "stem": "grapho-verse-ology",
+      "verdict": "ARCHIVE"
+    },
+    {
+      "archived": false,
+      "created_at": "2026-12-04T13:21:23Z",
+      "default_branch": "main",
+      "family": null,
+      "fork": false,
+      "is_head": false,
+      "name": "heirloom",
+      "private": false,
+      "pushed_at": "2026-12-04T13:23:14Z",
+      "stem": "heirloom",
+      "verdict": "KEEP"
+    },
+    {
+      "archived": false,
+      "created_at": "2026-06-02T22:10:53Z",
+      "default_branch": "main",
+      "family": null,
+      "fork": false,
+      "is_head": false,
+      "name": "jungle-budgie",
+      "private": false,
+      "pushed_at": "2026-06-18T18:29:21Z",
+      "stem": "jungle-budgie",
+      "verdict": "KEEP"
+    },
+    {
+      "archived": false,
+      "created_at": "2026-04-17T06:58:06Z",
+      "default_branch": "main",
+      "family": "F06",
+      "fork": false,
+      "is_head": true,
+      "name": "Logocraft-ai",
+      "private": false,
+      "pushed_at": "2026-07-16T20:00:22Z",
+      "stem": "logocraft-ai",
+      "verdict": "KEEP"
+    },
+    {
+      "archived": false,
+      "created_at": "2026-05-06T11:50:25Z",
+      "default_branch": "main",
+      "family": "F06",
+      "fork": false,
+      "is_head": false,
+      "name": "logocraft-ai-9254d",
+      "private": false,
+      "pushed_at": "2026-05-06T11:50:25Z",
+      "stem": "logocraft",
+      "verdict": "MERGE-INTO-HEAD"
+    },
+    {
+      "archived": false,
+      "created_at": "2026-05-07T22:08:25Z",
+      "default_branch": "main",
+      "family": null,
+      "fork": false,
+      "is_head": false,
+      "name": "mochi.adhd",
+      "private": false,
+      "pushed_at": "2026-11-07T05:30:45Z",
+      "stem": "mochi.adhd",
+      "verdict": "KEEP"
+    },
+    {
+      "archived": false,
+      "created_at": "2026-06-02T22:35:33Z",
+      "default_branch": "main",
+      "family": null,
+      "fork": false,
+      "is_head": false,
+      "name": "mood-voice",
+      "private": false,
+      "pushed_at": "2026-06-18T18:29:27Z",
+      "stem": "mood-voice",
+      "verdict": "KEEP"
+    },
+    {
+      "archived": false,
+      "created_at": "2026-04-25T02:50:27Z",
+      "default_branch": "main",
+      "family": null,
+      "fork": false,
+      "is_head": false,
+      "name": "my-app-name",
+      "private": false,
+      "pushed_at": "2026-06-01T23:49:11Z",
+      "stem": "my-app-name",
+      "verdict": "ARCHIVE"
+    },
+    {
+      "archived": false,
+      "created_at": "2026-08-12T18:57:13Z",
+      "default_branch": "main",
+      "family": null,
+      "fork": false,
+      "is_head": false,
+      "name": "my-repo-",
+      "private": false,
+      "pushed_at": "2026-08-12T18:57:13Z",
+      "stem": "my-repo",
+      "verdict": "KEEP"
+    },
+    {
+      "archived": false,
+      "created_at": "2026-06-11T15:22:42Z",
+      "default_branch": "main",
+      "family": "F07",
+      "fork": false,
+      "is_head": true,
+      "name": "neural-codex",
+      "private": false,
+      "pushed_at": "2026-10-10T17:07:22Z",
+      "stem": "neural-codex",
+      "verdict": "KEEP"
+    },
+    {
+      "archived": false,
+      "created_at": "2026-08-14T19:20:14Z",
+      "default_branch": "main",
+      "family": "F07",
+      "fork": false,
+      "is_head": false,
+      "name": "NEURAL_CODEX_fixed.html",
+      "private": true,
+      "pushed_at": "2026-08-14T19:20:15Z",
+      "stem": "neural_codex",
+      "verdict": "MERGE-INTO-HEAD"
+    },
+    {
+      "archived": false,
+      "created_at": "2026-05-01T15:27:53Z",
+      "default_branch": "main",
+      "family": null,
+      "fork": false,
+      "is_head": false,
+      "name": "nextjs-openai-doc-search-starter",
+      "private": true,
+      "pushed_at": "2026-05-01T15:28:03Z",
+      "stem": "nextjs-openai-doc-search-starter",
+      "verdict": "ARCHIVE"
+    },
+    {
+      "archived": false,
+      "created_at": "2026-04-25T00:44:32Z",
+      "default_branch": "main",
+      "family": null,
+      "fork": false,
+      "is_head": false,
+      "name": "nextjs-with-supabase",
+      "private": true,
+      "pushed_at": "2026-06-02T16:59:45Z",
+      "stem": "nextjs-with-supabase",
+      "verdict": "ARCHIVE"
+    },
+    {
+      "archived": false,
+      "created_at": "2026-05-01T15:29:30Z",
+      "default_branch": "main",
+      "family": "F02",
+      "fork": false,
+      "is_head": false,
+      "name": "NEXUS-A1000",
+      "private": false,
+      "pushed_at": "2026-05-01T15:29:30Z",
+      "stem": "nexus",
+      "verdict": "MERGE-INTO-HEAD"
+    },
+    {
+      "archived": false,
+      "created_at": "2026-05-05T05:10:59Z",
+      "default_branch": "main",
+      "family": "F02",
+      "fork": false,
+      "is_head": false,
+      "name": "nexus-ai-deploy-1",
+      "private": true,
+      "pushed_at": "2026-05-05T05:12:46Z",
+      "stem": "nexus-ai",
+      "verdict": "MERGE-INTO-HEAD"
+    },
+    {
+      "archived": false,
+      "created_at": "2026-04-30T20:34:50Z",
+      "default_branch": "main",
+      "family": "F02",
+      "fork": false,
+      "is_head": true,
+      "name": "nexus-ai-toronto123",
+      "private": false,
+      "pushed_at": "2026-06-01T23:49:01Z",
+      "stem": "nexus-ai-toronto123",
+      "verdict": "KEEP"
+    },
+    {
+      "archived": false,
+      "created_at": "2026-05-02T00:30:01Z",
+      "default_branch": "main",
+      "family": "F02",
+      "fork": false,
+      "is_head": false,
+      "name": "Nexus.botforge",
+      "private": false,
+      "pushed_at": "2026-05-02T05:03:53Z",
+      "stem": "nexus.botforge",
+      "verdict": "MERGE-INTO-HEAD"
+    },
+    {
+      "archived": false,
+      "created_at": "2026-04-12T17:35:24Z",
+      "default_branch": "main",
+      "family": "F08",
+      "fork": false,
+      "is_head": false,
+      "name": "nova-backend",
+      "private": true,
+      "pushed_at": "2026-06-02T00:51:51Z",
+      "stem": "nova-backend",
+      "verdict": "ARCHIVE"
+    },
+    {
+      "archived": false,
+      "created_at": "2026-11-06T20:33:40Z",
+      "default_branch": "main",
+      "family": "F08",
+      "fork": false,
+      "is_head": true,
+      "name": "nova-v2",
+      "private": false,
+      "pushed_at": "2026-11-06T22:38:55Z",
+      "stem": "nova",
+      "verdict": "KEEP"
+    },
+    {
+      "archived": false,
+      "created_at": "2026-11-06T21:58:52Z",
+      "default_branch": "main",
+      "family": "F09",
+      "fork": false,
+      "is_head": true,
+      "name": "operate-rag",
+      "private": false,
+      "pushed_at": "2026-11-06T22:38:47Z",
+      "stem": "operate-rag",
+      "verdict": "KEEP"
+    },
+    {
+      "archived": false,
+      "created_at": "2026-11-06T20:29:01Z",
+      "default_branch": "main",
+      "family": "F09",
+      "fork": false,
+      "is_head": false,
+      "name": "operate-rag-",
+      "private": false,
+      "pushed_at": "2026-11-06T20:29:02Z",
+      "stem": "operate-rag",
+      "verdict": "MERGE-INTO-HEAD"
+    },
+    {
+      "archived": false,
+      "created_at": "2026-11-06T21:58:35Z",
+      "default_branch": "main",
+      "family": "F10",
+      "fork": false,
+      "is_head": true,
+      "name": "osint-workstation",
+      "private": false,
+      "pushed_at": "2026-11-06T22:08:24Z",
+      "stem": "osint-workstation",
+      "verdict": "KEEP"
+    },
+    {
+      "archived": false,
+      "created_at": "2026-11-06T20:29:36Z",
+      "default_branch": "main",
+      "family": "F10",
+      "fork": false,
+      "is_head": false,
+      "name": "osint-workstation-",
+      "private": false,
+      "pushed_at": "2026-11-06T20:29:37Z",
+      "stem": "osint-workstation",
+      "verdict": "MERGE-INTO-HEAD"
+    },
+    {
+      "archived": false,
+      "created_at": "2026-04-01T15:41:53Z",
+      "default_branch": "main",
+      "family": null,
+      "fork": false,
+      "is_head": false,
+      "name": "Parking-money-",
+      "private": false,
+      "pushed_at": "2026-06-01T23:49:13Z",
+      "stem": "parking-money",
+      "verdict": "ARCHIVE"
+    },
+    {
+      "archived": false,
+      "created_at": "2026-10-10T20:53:35Z",
+      "default_branch": "main",
+      "family": null,
+      "fork": false,
+      "is_head": false,
+      "name": "PARTS-",
+      "private": false,
+      "pushed_at": "2026-10-10T20:53:52Z",
+      "stem": "parts",
+      "verdict": "KEEP"
+    },
+    {
+      "archived": false,
+      "created_at": "2026-06-19T12:36:27Z",
+      "default_branch": "main",
+      "family": null,
+      "fork": false,
+      "is_head": false,
+      "name": "Pixel-on-shrooms",
+      "private": false,
+      "pushed_at": "2026-06-19T12:39:20Z",
+      "stem": "pixel-on-shrooms",
+      "verdict": "KEEP"
+    },
+    {
+      "archived": false,
+      "created_at": "2026-11-06T20:30:24Z",
+      "default_branch": "main",
+      "family": null,
+      "fork": false,
+      "is_head": false,
+      "name": "problem-solver",
+      "private": false,
+      "pushed_at": "2026-11-06T22:38:33Z",
+      "stem": "problem-solver",
+      "verdict": "KEEP"
+    },
+    {
+      "archived": false,
+      "created_at": "2026-04-22T20:28:59Z",
+      "default_branch": "main",
+      "family": null,
+      "fork": false,
+      "is_head": false,
+      "name": "safeharbour-toronto",
+      "private": true,
+      "pushed_at": "2026-04-22T20:29:00Z",
+      "stem": "safeharbour-toronto",
+      "verdict": "ARCHIVE"
+    },
+    {
+      "archived": false,
+      "created_at": "2026-05-07T20:59:22Z",
+      "default_branch": "main",
+      "family": null,
+      "fork": false,
+      "is_head": false,
+      "name": "safespace-pro",
+      "private": false,
+      "pushed_at": "2026-06-01T23:49:06Z",
+      "stem": "safespace-pro",
+      "verdict": "ARCHIVE"
+    },
+    {
+      "archived": false,
+      "created_at": "2026-05-25T20:27:16Z",
+      "default_branch": "main",
+      "family": null,
+      "fork": false,
+      "is_head": false,
+      "name": "shipit-web",
+      "private": false,
+      "pushed_at": "2026-05-25T20:27:16Z",
+      "stem": "shipit",
+      "verdict": "DELETE"
+    },
+    {
+      "archived": false,
+      "created_at": "2026-05-01T19:36:26Z",
+      "default_branch": "main",
+      "family": null,
+      "fork": false,
+      "is_head": false,
+      "name": "SIMPLE-BODY-double-v1_files",
+      "private": true,
+      "pushed_at": "2026-06-02T00:51:43Z",
+      "stem": "simple-body-double",
+      "verdict": "ARCHIVE"
+    },
+    {
+      "archived": false,
+      "created_at": "2026-06-29T12:01:17Z",
+      "default_branch": "main",
+      "family": null,
+      "fork": false,
+      "is_head": false,
+      "name": "SocialSally",
+      "private": true,
+      "pushed_at": "2026-07-04T04:31:10Z",
+      "stem": "socialsally",
+      "verdict": "KEEP"
+    },
+    {
+      "archived": false,
+      "created_at": "2026-05-24T10:35:22Z",
+      "default_branch": "main",
+      "family": null,
+      "fork": false,
+      "is_head": false,
+      "name": "sound-self-studio",
+      "private": true,
+      "pushed_at": "2026-06-18T22:34:33Z",
+      "stem": "sound-self-studio",
+      "verdict": "KEEP"
+    },
+    {
+      "archived": false,
+      "created_at": "2026-10-02T10:32:10Z",
+      "default_branch": "main",
+      "family": "F01",
+      "fork": false,
+      "is_head": false,
+      "name": "stitch-desk",
+      "private": false,
+      "pushed_at": "2026-11-06T17:32:51Z",
+      "stem": "stitch-desk",
+      "verdict": "MERGE-INTO-HEAD"
+    },
+    {
+      "archived": false,
+      "created_at": "2026-04-16T07:52:51Z",
+      "default_branch": "main",
+      "family": null,
+      "fork": false,
+      "is_head": false,
+      "name": "stitch-upholstery",
+      "private": true,
+      "pushed_at": "2026-04-16T07:53:04Z",
+      "stem": "stitch-upholstery",
+      "verdict": "ARCHIVE"
+    },
+    {
+      "archived": false,
+      "created_at": "2026-06-20T16:52:05Z",
+      "default_branch": "main",
+      "family": "F01",
+      "fork": false,
+      "is_head": false,
+      "name": "stitchdesk",
+      "private": false,
+      "pushed_at": "2026-06-20T16:52:16Z",
+      "stem": "stitchdesk",
+      "verdict": "ARCHIVE"
+    },
+    {
+      "archived": false,
+      "created_at": "2026-06-11T22:20:55Z",
+      "default_branch": "master",
+      "family": "F01",
+      "fork": false,
+      "is_head": false,
+      "name": "stitchdesk-app",
+      "private": false,
+      "pushed_at": "2026-06-11T22:32:38Z",
+      "stem": "stitchdesk",
+      "verdict": "ARCHIVE"
+    },
+    {
+      "archived": false,
+      "created_at": "2026-06-20T17:06:09Z",
+      "default_branch": "main",
+      "family": "F01",
+      "fork": false,
+      "is_head": false,
+      "name": "stitchdesk-live",
+      "private": false,
+      "pushed_at": "2026-06-20T17:06:11Z",
+      "stem": "stitchdesk",
+      "verdict": "ARCHIVE"
+    },
+    {
+      "archived": false,
+      "created_at": "2026-11-07T09:58:35Z",
+      "default_branch": "main",
+      "family": "F01",
+      "fork": false,
+      "is_head": true,
+      "name": "stitchdesk-merged",
+      "private": false,
+      "pushed_at": "2026-11-11T08:42:29Z",
+      "stem": "stitchdesk",
+      "verdict": "KEEP"
+    },
+    {
+      "archived": false,
+      "created_at": "2026-11-07T16:30:33Z",
+      "default_branch": "main",
+      "family": null,
+      "fork": false,
+      "is_head": false,
+      "name": "twin-studio",
+      "private": false,
+      "pushed_at": "2026-12-04T13:00:30Z",
+      "stem": "twin-studio",
+      "verdict": "KEEP"
+    },
+    {
+      "archived": false,
+      "created_at": "2026-11-06T21:58:19Z",
+      "default_branch": "main",
+      "family": "F11",
+      "fork": false,
+      "is_head": true,
+      "name": "veritex",
+      "private": false,
+      "pushed_at": "2026-11-06T22:44:43Z",
+      "stem": "veritex",
+      "verdict": "KEEP"
+    },
+    {
+      "archived": false,
+      "created_at": "2026-11-06T20:28:02Z",
+      "default_branch": "main",
+      "family": "F11",
+      "fork": false,
+      "is_head": false,
+      "name": "veritex-",
+      "private": false,
+      "pushed_at": "2026-11-06T20:28:03Z",
+      "stem": "veritex",
+      "verdict": "MERGE-INTO-HEAD"
+    },
+    {
+      "archived": false,
+      "created_at": "2026-11-15T06:47:47Z",
+      "default_branch": "main",
+      "family": null,
+      "fork": false,
+      "is_head": false,
+      "name": "workspace",
+      "private": true,
+      "pushed_at": "2026-12-04T13:20:42Z",
+      "stem": "workspace",
+      "verdict": "KEEP"
+    },
+    {
+      "archived": false,
+      "created_at": "2026-05-16T01:16:11Z",
+      "default_branch": "main",
+      "family": "F12",
+      "fork": false,
+      "is_head": false,
+      "name": "Xena",
+      "private": true,
+      "pushed_at": "2026-05-16T01:16:12Z",
+      "stem": "xena",
+      "verdict": "MERGE-INTO-HEAD"
+    },
+    {
+      "archived": false,
+      "created_at": "2026-07-03T12:05:17Z",
+      "default_branch": "main",
+      "family": "F12",
+      "fork": false,
+      "is_head": true,
+      "name": "xena-build.you",
+      "private": true,
+      "pushed_at": "2026-07-03T12:05:18Z",
+      "stem": "xena-build.you",
+      "verdict": "KEEP"
+    },
+    {
+      "archived": false,
+      "created_at": "2026-05-05T05:07:56Z",
+      "default_branch": "main",
+      "family": null,
+      "fork": false,
+      "is_head": false,
+      "name": "YORK-rentals-app_files",
+      "private": false,
+      "pushed_at": "2026-06-19T02:08:15Z",
+      "stem": "york-rentals",
+      "verdict": "KEEP"
+    }
+  ],
+  "risks": [
+    {
+      "id": "collision_twins",
+      "repos": [
+        "operate-rag-"
+      ],
+      "severity": "MEDIUM",
+      "title": "collision twins in family `operate-rag`"
+    },
+    {
+      "id": "collision_twins",
+      "repos": [
+        "osint-workstation-"
+      ],
+      "severity": "MEDIUM",
+      "title": "collision twins in family `osint-workstation`"
+    },
+    {
+      "id": "collision_twins",
+      "repos": [
+        "veritex-"
+      ],
+      "severity": "MEDIUM",
+      "title": "collision twins in family `veritex`"
+    },
+    {
+      "id": "rebuild_churn",
+      "repos": [
+        "NEXUS-A1000",
+        "nexus-ai-deploy-1",
+        "nexus-ai-toronto123",
+        "Nexus.botforge"
+      ],
+      "severity": "MEDIUM",
+      "title": "rebuild churn in family `nexus-ai-toronto123`"
+    },
+    {
+      "id": "bulk_scaffold_burst",
+      "repos": [
+        "veritex-",
+        "operate-rag-",
+        "osint-workstation-",
+        "problem-solver"
+      ],
+      "severity": "LOW",
+      "title": "bulk-scaffold burst"
+    },
+    {
+      "id": "bulk_scaffold_burst",
+      "repos": [
+        "veritex",
+        "osint-workstation",
+        "operate-rag"
+      ],
+      "severity": "LOW",
+      "title": "bulk-scaffold burst"
+    },
+    {
+      "id": "branch_drift",
+      "repos": [
+        "stitchdesk-app"
+      ],
+      "severity": "LOW",
+      "title": "dominant branch drift"
+    },
+    {
+      "id": "stale_private",
+      "repos": [
+        "GRAPHO-verse-ology",
+        "SIMPLE-BODY-double-v1_files",
+        "Xena",
+        "adhdivergent-apps",
+        "execyul-premium-",
+        "nextjs-openai-doc-search-starter",
+        "nextjs-with-supabase",
+        "nexus-ai-deploy-1",
+        "nova-backend",
+        "safeharbour-toronto",
+        "stitch-upholstery"
+      ],
+      "severity": "LOW",
+      "title": "stale private repos"
+    }
+  ],
+  "strays": [
+    "adhdivergent-apps",
+    "ai-review-responder",
+    "allergerald",
+    "ARTofUPHOLSTERY",
+    "Bodydouble",
+    "brainforce-apk",
+    "buildyou-launcher",
+    "COMELIEN",
+    "della-squad",
+    "deployEXEC",
+    "dollhause-arcana",
+    "execyul-premium-",
+    "factory--force",
+    "factory-family",
+    "focus-fairy-buddy",
+    "forcefolio-agent-hub",
+    "GRAPHO-verse-ology",
+    "heirloom",
+    "jungle-budgie",
+    "mochi.adhd",
+    "mood-voice",
+    "my-app-name",
+    "my-repo-",
+    "nextjs-openai-doc-search-starter",
+    "nextjs-with-supabase",
+    "Parking-money-",
+    "PARTS-",
+    "Pixel-on-shrooms",
+    "problem-solver",
+    "safeharbour-toronto",
+    "safespace-pro",
+    "shipit-web",
+    "SIMPLE-BODY-double-v1_files",
+    "SocialSally",
+    "sound-self-studio",
+    "stitch-upholstery",
+    "twin-studio",
+    "workspace",
+    "YORK-rentals-app_files"
+  ],
+  "tool": "heirloom"
+}

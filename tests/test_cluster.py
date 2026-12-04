@@ -66,6 +66,22 @@ class TestNormalise(unittest.TestCase):
         # a 4-6 char id with a digit and a letter IS stripped
         self.assertEqual(normalise("widget-a1b2c"), "widget")
 
+    def test_ai_suffix_rule_requires_a_digit(self):
+        # real words after -ai- are not uuid-ish ids
+        self.assertEqual(normalise("della-ai-squad"), "della-ai-squad")
+        self.assertEqual(normalise("focus-ai-buddy"), "focus-ai-buddy")
+        self.assertEqual(normalise("widget-ai-tools"), "widget-ai-tools")
+        # a digit-bearing id after -ai- IS stripped
+        self.assertEqual(normalise("logocraft-ai-9254d"), "logocraft")
+        self.assertEqual(normalise("tool-ai-1a2b"), "tool")
+
+    def test_long_numeric_tails_survive(self):
+        self.assertEqual(normalise("estate-2026"), "estate-2026")  # pure digits: no letter -> id rule can't fire
+        self.assertEqual(normalise("nexus-ai-toronto123"), "nexus-ai-toronto123")  # 10-char id tail is too long
+        self.assertEqual(normalise("app-12"), "app")  # 1-2 digits after a separator do strip
+        self.assertEqual(normalise("nexus-a1000"), "nexus")  # 5-char alnum with digit+letter IS an id
+        self.assertEqual(normalise("nexus-ai-deploy-1"), "nexus-ai")
+
 
 class TestSimilarity(unittest.TestCase):
     def test_name_ratio_fires_for_separator_variance(self):

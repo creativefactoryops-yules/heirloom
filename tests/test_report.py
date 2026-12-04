@@ -10,7 +10,7 @@ import unittest
 from datetime import datetime, timezone
 
 from heirloom.cluster import cluster
-from heirloom.report import build_state, render_json, render_markdown
+from heirloom.report import build_state, render_fingerprint, render_json, render_markdown
 from heirloom.score import analyse, compute_risks
 
 NOW = datetime(2026, 12, 4, 12, 0, 0, tzinfo=timezone.utc)
@@ -99,6 +99,33 @@ class TestJson(unittest.TestCase):
             head["score"][k] for k in ("recency", "readme", "ci", "commits_90d", "size", "main_branch")
         ))
         self.assertTrue(head["verdict_reason"])
+
+
+class TestFingerprint(unittest.TestCase):
+    def _state(self, repos, now):
+        analysis = analyse(cluster(repos), now)
+        return build_state("owner-x", "mode", False, analysis, compute_risks(analysis), now)
+
+    def test_fingerprint_stable_when_estate_unchanged(self):
+        # a week later, same repos, same buckets -> byte-identical fingerprint
+        repos = [
+            mk("fresh-app", pushed="2026-11-25T00:00:00Z", commits=12),
+            mk("loner", pushed="2026-11-01T00:00:00Z", readme=True, commits=1),
+        ]
+        later = datetime(2026, 12, 11, 12, 0, 0, tzinfo=timezone.utc)
+        a = render_fingerprint(self._state([dict(r) for r in repos], NOW))
+        b = render_fingerprint(self._state([dict(r) for r in repos], later))
+        self.assertEqual(a, b)
+        self.assertNotIn("generated_at", a)
+        self.assertNotIn("score", a)
+
+    def test_fingerprint_changes_when_estate_changes(self):
+        repos = [mk("fresh-app", pushed="2026-11-25T00:00:00Z", commits=12)]
+        changed = [mk("fresh-app", pushed="2026-11-25T00:00:00Z", commits=12),
+                   mk("newcomer", pushed="2026-11-20T00:00:00Z")]
+        a = render_fingerprint(self._state(repos, NOW))
+        b = render_fingerprint(self._state(changed, NOW))
+        self.assertNotEqual(a, b)
 
 
 if __name__ == "__main__":

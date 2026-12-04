@@ -78,8 +78,8 @@ def score_repo(repo: dict, now: datetime) -> dict:
 
     breakdown = {
         "recency": recency,
-        "readme": 10 if repo.get("heirloom_has_readme") else 0,
-        "ci": 15 if repo.get("heirloom_has_ci") else 0,
+        "readme": 10 if repo.get("heirloom_has_readme") is True else 0,
+        "ci": 15 if repo.get("heirloom_has_ci") is True else 0,
         "commits_90d": commits_pts,
         "size": size_pts,
         "main_branch": 5 if repo.get("default_branch") == "main" else 0,
@@ -103,61 +103,89 @@ def elect_head(members: list, scores: dict) -> dict:
 
 
 def verdict_for(repo: dict, family_size: int, head: dict | None, head_score: dict | None, score: dict):
-    """(verdict, reason) for one repo, given its family context. Never mutates."""
+    """(verdict, reason) for one repo, given its family context. Never mutates.
+
+    Rules are evaluated in the spec's listed order: head KEEP, then the
+    90-day MERGE window, then the abandoned-scaffold DELETE, then ARCHIVE.
+    A repo whose README status or push date is UNVERIFIED (fetch failure),
+    like a private repo, is never recommended DELETE — absent evidence
+    never becomes delete evidence.
+    """
     name = repo.get("name", "?")
     idle = score.get("days_idle")
     idle_txt = f"{idle}d" if idle is not None else "unknown"
+    readme = repo.get("heirloom_has_readme")  # True / False / None (unverified)
 
     if family_size <= 1 or head is None:
         # singleton family
         if idle is not None and idle <= STALE_DELETE_DAYS:
             return KEEP, f"singleton family with recent pushes — last push {idle_txt} ago"
+        if idle is None:
+            return ARCHIVE, "singleton with an unknown push date — status unverified, DELETE not recommended"
         if repo.get("private"):
             return ARCHIVE, (
                 f"stale singleton (idle {idle_txt}) — private repo, DELETE withheld "
                 "(a private repo is never recommended DELETE)"
             )
-        if not repo.get("heirloom_has_readme"):
+        if readme is False:
             return DELETE, (
                 f"abandoned scaffold: no commits in {STALE_DELETE_DAYS}d+ (idle {idle_txt}), no README"
             )
-        return ARCHIVE, f"stale singleton (idle {idle_txt}) but has a README — not an abandoned scaffold"
+        if readme is True:
+            return ARCHIVE, f"stale singleton (idle {idle_txt}) but has a README — not an abandoned scaffold"
+        return ARCHIVE, (
+            f"stale singleton (idle {idle_txt}); README status unverified — DELETE not recommended"
+        )
 
-    if head is not None and name == head.get("name"):
+    if name == head.get("name"):
         return KEEP, (
             f"elected head of family — score {score['total']}/100 "
             f"(recency {score['recency']}, readme {score['readme']}, ci {score['ci']}, "
             f"commits90d {score['commits_90d']}, size {score['size']}, main {score['main_branch']})"
         )
 
-    if idle is not None and idle > STALE_DELETE_DAYS and not repo.get("heirloom_has_readme"):
-        if repo.get("private"):
-            return ARCHIVE, (
-                f"stale scaffold (idle {idle_txt}, no README) — private repo, DELETE withheld "
-                "(a private repo is never recommended DELETE)"
-            )
-        return DELETE, (
-            f"abandoned scaffold: no commits in {STALE_DELETE_DAYS}d+ (idle {idle_txt}), no README"
-        )
-
     head_pushed = parse_iso(head.get("pushed_at"))
     my_pushed = parse_iso(repo.get("pushed_at"))
-    if head_pushed and my_pushed:
-        gap = (head_pushed - my_pushed).days
-        if 0 <= gap <= MERGE_WINDOW_DAYS:
-            return MERGE, (
-                f"pushed {gap}d before the head (within the {MERGE_WINDOW_DAYS}d merge window) — "
-                f"merge any unique work into {head.get('name')}"
-            )
-        if gap < 0:
-            return ARCHIVE, (
-                f"pushed {abs(gap)}d after the head but lost the election "
-                f"(score {score['total']} vs {head_score['total'] if head_score else '?'}) — "
-                "review which repo should lead this family"
-            )
-        return ARCHIVE, (
-            f"dormant {idle_txt} — {gap}d behind the head, beyond the {MERGE_WINDOW_DAYS}d merge window"
+    gap = (head_pushed - my_pushed).days if (head_pushed and my_pushed) else None
+
+    # spec rule order: the merge window is evaluated before the stale-DELETE
+    # rule, so a member lagging a dormant head by <= 90d merges, not deletes.
+    if gap is not None and 0 <= gap <= MERGE_WINDOW_DAYS:
+        return MERGE, (
+            f"pushed {gap}d before the head (within the {MERGE_WINDOW_DAYS}d merge window) — "
+            f"merge any unique work into {head.get('name')}"
         )
+
+    if idle is not None and idle > STALE_DELETE_DAYS:
+        if readme is False:
+            if repo.get("private"):
+                return ARCHIVE, (
+                    f"stale scaffold (idle {idle_txt}, no README) — private repo, DELETE withheld "
+                    "(a private repo is never recommended DELETE)"
+                )
+            return DELETE, (
+                f"abandoned scaffold: no commits in {STALE_DELETE_DAYS}d+ (idle {idle_txt}), no README"
+            )
+        readme_note = (
+            "but has a README — not an abandoned scaffold"
+            if readme is True
+            else "README status unverified — DELETE not recommended"
+        )
+        behind = (
+            f", {gap}d behind the head, beyond the {MERGE_WINDOW_DAYS}d merge window"
+            if gap is not None and gap > MERGE_WINDOW_DAYS
+            else ""
+        )
+        return ARCHIVE, f"dormant {idle_txt} — {readme_note}{behind}"
+
+    if gap is not None and gap < 0:
+        return ARCHIVE, (
+            f"pushed {abs(gap)}d after the head but lost the election "
+            f"(score {score['total']} vs {head_score['total'] if head_score else '?'}) — "
+            "review which repo should lead this family"
+        )
+    if gap is not None:
+        return ARCHIVE, f"dormant {idle_txt} — {gap}d behind the head, beyond the {MERGE_WINDOW_DAYS}d merge window"
     return ARCHIVE, f"family member; push dates unavailable (idle {idle_txt})"
 
 

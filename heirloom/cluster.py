@@ -28,12 +28,14 @@ _SUFFIX_RULES = (
     re.compile(r"[-_](?:fixed|merged|live|files|apk|web|app)$"),
     # -v1 / -v2 / -vN (a separator is required, so "nova" alone never strips)
     re.compile(r"[-_.]v\d+$"),
-    # -2 / -3 / -N (separator required, so "nexus-a1000" keeps its digits)
-    re.compile(r"[-_.]\d+$"),
+    # -2 / -3 / -N — 1-2 digits with a separator (so "nexus-a1000" and
+    # year-like tails such as "estate-2026" keep their digits)
+    re.compile(r"[-_.]\d{1,2}$"),
     # -deploy / -deploy-<anything>
     re.compile(r"[-_]deploy(?:[-_.].*)?$"),
-    # -ai-<uuid-ish id>  (e.g. logocraft-ai-9254d)
-    re.compile(r"[-_]ai[-_][0-9a-z]{4,8}$"),
+    # -ai-<uuid-ish id>  (e.g. logocraft-ai-9254d) — the id must contain a
+    # digit, so real words like "della-ai-squad" are never eaten
+    re.compile(r"[-_]ai[-_](?=[0-9a-z]{4,8}$)(?=[0-9a-z]*[0-9])[0-9a-z]+$"),
     # trailing -<4-6 char alnum id> that contains BOTH a digit and a letter,
     # so real words like "squad" or "buddy" are never eaten
     re.compile(r"[-_](?=[0-9a-z]{4,6}$)(?=[0-9a-z]*[0-9])(?=[0-9a-z]*[a-z])[0-9a-z]+$"),
@@ -43,9 +45,10 @@ _TOKEN_SPLIT = re.compile(r"[^0-9a-z]+")
 
 def normalise(name: str) -> str:
     """Normalised stem of a repo name: lowercase, trailing separators and
-    known suffix tokens stripped, iteratively until stable."""
+    known suffix tokens stripped, iteratively until stable (capped at 64
+    rounds as a safety net; real chains are 1-3 tokens deep)."""
     stem = (name or "").strip().lower()
-    for _ in range(12):
+    for _ in range(64):
         before = stem
         stem = _TRAILING_SEP.sub("", stem)
         stem = _HTML.sub("", stem)

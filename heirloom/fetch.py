@@ -66,6 +66,20 @@ def _snippet(body: bytes, limit: int = 300) -> str:
     return text[:limit]
 
 
+def _safe_int(value, default: int = 0) -> int:
+    try:
+        return int(str(value).strip())
+    except (TypeError, ValueError):
+        return default
+
+
+def _safe_float(value, default: float):
+    try:
+        return float(str(value).strip())
+    except (TypeError, ValueError):
+        return default
+
+
 def _dedupe(repos: list) -> list:
     seen: dict = {}
     for repo in repos:
@@ -111,6 +125,10 @@ class GitHubClient:
 
     def _get(self, path: str, params: dict | None = None, *, allow_404: bool = False, allow_409: bool = False):
         """GET and decode JSON; tolerant status handling with a clear error path."""
+        if self._abort.is_set():
+            raise HeirloomError(
+                "skipped: the GitHub rate limit was already exhausted earlier in this run"
+            )
         retried = False
         while True:
             status, headers, body = self._request(path, params)
@@ -123,7 +141,7 @@ class GitHubClient:
             if status in (403, 429):
                 if headers.get("x-ratelimit-remaining") == "0":
                     self._abort.set()
-                    reset = int(headers.get("x-ratelimit-reset") or 0)
+                    reset = _safe_int(headers.get("x-ratelimit-reset"), 0)
                     when = (
                         datetime.fromtimestamp(reset, tz=timezone.utc).strftime("%Y-%m-%d %H:%M:%SZ")
                         if reset
@@ -135,7 +153,7 @@ class GitHubClient:
                         + "). Provide a token via GITHUB_TOKEN / GH_TOKEN / `gh auth token`, or re-run later."
                     )
                 if not retried and (headers.get("retry-after") or b"secondary rate limit" in body.lower()):
-                    wait = min(float(headers.get("retry-after") or 30), 60.0)
+                    wait = min(_safe_float(headers.get("retry-after"), 30.0) or 30.0, 60.0)
                     time.sleep(wait)
                     retried = True
                     continue
@@ -294,7 +312,7 @@ class GitHubClient:
                 try:
                     repo[key] = fn(full)
                 except HeirloomError as err:
-                    repo[key] = False
+                    repo[key] = None  # unknown — never treated as verified-absent
                     notes.append(f"{key}: {err}")
             try:
                 repo["heirloom_commits_90d"] = self.commits_since(full, since)
@@ -322,7 +340,7 @@ class GitHubClient:
         for repo in repos:
             repo.setdefault("heirloom_head_sha", None)
             repo.setdefault("heirloom_tree_sha", None)
-            repo.setdefault("heirloom_has_readme", False)
-            repo.setdefault("heirloom_has_ci", False)
+            repo.setdefault("heirloom_has_readme", None)
+            repo.setdefault("heirloom_has_ci", None)
             repo.setdefault("heirloom_commits_90d", 0)
             repo.setdefault("heirloom_notes", [])
