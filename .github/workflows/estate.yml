@@ -1,0 +1,92 @@
+name: Estate audit
+
+# Heirloom weekly run: audits the repo estate and files exactly ONE issue, only
+# when the estate changed since the last committed baseline (estate.json).
+# Silent weeks stay silent: the committed baseline is refreshed in the same run.
+
+on:
+  schedule:
+    - cron: "0 13 * * 1" # Mondays 13:00 UTC
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Dry run — print what would be filed instead of opening the issue"
+        type: boolean
+        default: true
+
+permissions:
+  contents: write # refresh the committed estate.json / estate.md baseline
+  issues: write # open the weekly estate issue
+
+concurrency:
+  group: estate-audit
+  cancel-in-progress: false
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out (brings the last committed estate.json baseline)
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run estate audit
+        env:
+          # HEIRLOOM_TOKEN (optional classic PAT with `repo` scope) lets the audit
+          # see the owner's private repos; otherwise it falls back to the
+          # repo-scoped GITHUB_TOKEN and audits public repos only (stated in the report).
+          GITHUB_TOKEN: ${{ secrets.HEIRLOOM_TOKEN || secrets.GITHUB_TOKEN }}
+        run: |
+          python -m heirloom audit \
+            --owner "${{ github.repository_owner }}" \
+            --json estate.json \
+            --md estate.md
+
+      - name: Detect estate change
+        id: change
+        run: |
+          if git diff --quiet -- estate.json && [ -z "$(git status --porcelain -- estate.json)" ]; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo "estate unchanged since the last committed baseline — staying silent"
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+            echo "estate changed since the last committed baseline"
+          fi
+
+      - name: Open the estate issue (exactly one, only on change)
+        if: steps.change.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          DRY_RUN: ${{ inputs.dry_run }}
+        run: |
+          DATE="$(date -u +%F)"
+          TITLE="Estate — ${DATE}"
+          if [ "${DRY_RUN}" = "true" ]; then
+            echo "DRY RUN — no issue will be opened. Would file:"
+            echo "  title: ${TITLE}"
+            echo "  body:  estate.md ($(wc -l < estate.md) lines)"
+            echo
+            echo "----- first 40 lines of estate.md -----"
+            head -n 40 estate.md
+            exit 0
+          fi
+          gh label create estate --color 1d76db --description "Weekly repo-estate report" 2>/dev/null || true
+          gh issue create --title "${TITLE}" --body-file estate.md --label estate
+          echo "Opened issue: ${TITLE}"
+
+      - name: Refresh the committed baseline (keeps silent weeks silent)
+        if: steps.change.outputs.changed == 'true' && inputs.dry_run != true
+        run: |
+          git config user.name "heirloom[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add estate.json estate.md
+          if git diff --cached --quiet; then
+            echo "nothing to commit"
+          else
+            git commit -m "estate: refresh baseline $(date -u +%F)"
+            git push || echo "::warning::baseline push failed (branch protection / workflow permissions?) — the issue was still filed"
+          fi

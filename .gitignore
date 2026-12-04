@@ -1,0 +1,6 @@
+# Python
+__pycache__/
+*.pyc
+
+# local publish export (curated copy of this project pushed to github.com/creativefactoryops-yules/heirloom)
+dist/
